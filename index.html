@@ -1,0 +1,1218 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KITA | SMA Negeri 38 Jakarta</title>
+
+<style>
+:root {
+  --navy: #102b55;
+  --blue: #1760a8;
+  --red: #a51e35;
+  --gold: #e8bd62;
+  --bg: #f2f5fa;
+  --white: #fff;
+  --text: #17243a;
+  --muted: #718096;
+  --line: #e0e6ef;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Arial, sans-serif;
+  color: var(--text);
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+aside {
+  width: 250px;
+  background: linear-gradient(180deg, #102b55, #1760a8);
+  color: white;
+  padding: 24px 17px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  text-align: center;
+  padding: 8px 5px 24px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.logo {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+  border-radius: 12px;
+  background: white;
+  padding: 4px;
+}
+
+.brand h2 {
+  font-size: 25px;
+  letter-spacing: 2px;
+  margin: 5px 0;
+}
+
+.brand p {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #d4e2f3;
+}
+
+.nav-label {
+  font-size: 10px;
+  color: #b8cbe4;
+  letter-spacing: 1.5px;
+  margin: 25px 10px 10px;
+}
+
+nav { display: grid; gap: 7px; }
+
+nav button {
+  border: 0;
+  background: transparent;
+  color: #dce8f7;
+  text-align: left;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+nav button:hover,
+nav button.active {
+  background: #ffffff20;
+  color: white;
+  border-left: 4px solid var(--gold);
+}
+
+nav button span {
+  display: inline-block;
+  width: 28px;
+}
+
+.side-bottom {
+  margin-top: auto;
+  color: #c5d5eb;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 14px;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+}
+
+/* MAIN */
+main {
+  width: 100%;
+  max-width: 1450px;
+  margin: auto;
+  padding: 30px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--red);
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: 27px;
+  margin: 0 0 7px;
+  color: var(--navy);
+}
+
+h2 {
+  font-size: 17px;
+  color: var(--navy);
+  margin: 0 0 7px;
+}
+
+p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.school-pill {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-size: 11px;
+  color: var(--navy);
+  font-weight: bold;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 5px 18px #142c5010;
+}
+
+.wide { grid-column: 1 / -1; }
+
+.stat { border-top: 4px solid var(--blue); }
+.stat:nth-child(2) { border-top-color: var(--red); }
+.stat:nth-child(3) { border-top-color: var(--gold); }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 10px 0 3px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.feature {
+  background: #f5f7fb;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 15px;
+}
+
+.feature .ico {
+  font-size: 22px;
+  color: var(--red);
+}
+
+.feature b {
+  display: block;
+  font-size: 12px;
+  margin: 9px 0 5px;
+  color: var(--navy);
+}
+
+.feature small {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* FORM */
+label {
+  display: block;
+  font-size: 12px;
+  color: #52627a;
+  margin: 12px 0 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d8e0eb;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--blue);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.btn {
+  border: 0;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  padding: 11px 15px;
+  border-radius: 8px;
+}
+
+.btn:hover { background: var(--navy); }
+.btn.red { background: var(--red); }
+.btn.light { background: #e9eef6; color: var(--navy); }
+.btn.small { padding: 7px 10px; font-size: 11px; }
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f7f9fc;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.item-main { min-width: 0; }
+
+.item-title {
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.item-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.done .item-title {
+  text-decoration: line-through;
+  color: #8491a3;
+}
+
+.empty {
+  padding: 22px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 7px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.toolbar button, .preset {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.toolbar button.active,
+.preset.active {
+  background: var(--navy);
+  color: white;
+}
+
+.day-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--red);
+  margin: 18px 0 6px;
+}
+
+.result {
+  background: #edf3fb;
+  border-left: 4px solid var(--blue);
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--navy);
+}
+
+.semesters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.semesters input { text-align: center; }
+
+.note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* TIMER */
+.timer-card {
+  text-align: center;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+}
+
+.timer {
+  font-size: 72px;
+  font-weight: bold;
+  color: var(--navy);
+  margin: 22px 0;
+}
+
+.track {
+  height: 8px;
+  background: #e5eaf1;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  transition: width .3s;
+}
+
+.presets, .actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 17px 0;
+}
+
+/* RESPONSIVE */
+@media(max-width:950px) {
+  .features { grid-template-columns: repeat(3, 1fr); }
+  main { padding: 22px; }
+}
+
+@media(max-width:700px) {
+  .app { display: block; }
+
+  aside { width: 100%; padding: 15px; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+    padding-bottom: 14px;
+  }
+
+  .logo {
+    width: 65px;
+    height: 65px;
+    margin: 0;
+  }
+
+  .nav-label, .side-bottom { display: none; }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+    margin-top: 12px;
+  }
+
+  nav button {
+    white-space: nowrap;
+    padding: 10px;
+  }
+
+  main { padding: 20px 14px; }
+  .top { align-items: flex-start; }
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .form { grid-template-columns: 1fr; }
+  .semesters { grid-template-columns: repeat(2, 1fr); }
+  .timer { font-size: 58px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside>
+  <div class="brand">
+    <img src="logo.jpg" class="logo" alt="Logo SMA Negeri 38 Jakarta">
+    <div>
+      <h2>KITA.</h2>
+      <p>Kelola Informasi, Tugas,<br>dan Aktivitas</p>
+    </div>
+  </div>
+
+  <div class="nav-label">MENU UTAMA</div>
+
+  <nav>
+    <button class="active" data-page="beranda"><span>⌂</span>Beranda</button>
+    <button data-page="tugas"><span>▤</span>Task Manager</button>
+    <button data-page="jadwal"><span>▦</span>Jadwal Pelajaran</button>
+    <button data-page="nilai"><span>◎</span>Target Nilai</button>
+    <button data-page="kalkulator"><span>＋</span>Kalkulator Mini</button>
+    <button data-page="fokus"><span>◷</span>Focus Timer</button>
+  </nav>
+
+  <div class="side-bottom">
+    SMA NEGERI 38 JAKARTA<br>
+    <b>Belajar teratur, raih tujuan.</b>
+  </div>
+</aside>
+
+<main>
+
+<header class="top">
+  <div>
+    <div class="eyebrow">SMA NEGERI 38 JAKARTA</div>
+    <h1 id="pageTitle">Selamat datang di KITA!</h1>
+    <p id="pageDesc">Tempat sederhana untuk mengatur aktivitas belajarmu.</p>
+  </div>
+  <div class="school-pill">✦ AREA SISWA</div>
+</header>
+
+<!-- BERANDA -->
+<section class="section active" id="beranda">
+  <div class="grid">
+
+    <div class="card stat">
+      <div class="stat-label">Total tugas</div>
+      <div class="stat-number" id="taskCount">0</div>
+      <small>Tugas tersimpan</small>
+    </div>
+
+    <div class="card stat">
+      <div class="stat-label">Tugas selesai</div>
+      <div class="stat-number" id="doneCount">0</div>
+      <small>Tugas ditandai selesai</small>
+    </div>
+
+    <div class="card stat">
+      <div class="stat-label">Jadwal pelajaran</div>
+      <div class="stat-number" id="scheduleCount">0</div>
+      <small>Jadwal tersimpan</small>
+    </div>
+
+    <div class="card wide">
+      <h2>Fitur KITA</h2>
+      <p>Semua kebutuhan belajar dalam satu tempat.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ico">▤</div>
+          <b>Task Manager</b>
+          <small>Catat dan kelola tugas sekolah.</small>
+        </div>
+        <div class="feature">
+          <div class="ico">▦</div>
+          <b>Jadwal Pelajaran</b>
+          <small>Simpan jadwal setiap hari.</small>
+        </div>
+        <div class="feature">
+          <div class="ico">◎</div>
+          <b>Target Nilai</b>
+          <small>Hitung rata-rata lima semester.</small>
+        </div>
+        <div class="feature">
+          <div class="ico">＋</div>
+          <b>Kalkulator Mini</b>
+          <small>Hitung matematika dasar.</small>
+        </div>
+        <div class="feature">
+          <div class="ico">◷</div>
+          <b>Focus Timer</b>
+          <small>Atur waktu belajar.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card wide">
+      <h2>Tugas terbaru</h2>
+      <p>Daftar tugas yang belum selesai.</p>
+      <ul class="list" id="homeTaskList"></ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TASK MANAGER -->
+<section class="section" id="tugas">
+  <div class="card">
+    <h2>Task Manager</h2>
+    <p>Catat tugas sekolah agar tidak terlewat.</p>
+
+    <div class="form">
+      <div>
+        <label>Nama tugas</label>
+        <input id="taskInput" placeholder="Contoh: Tugas Matematika">
+      </div>
+      <div>
+        <label>Tenggat</label>
+        <input type="date" id="taskDate">
+      </div>
+      <button class="btn" id="addTask">＋ Tambah</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="active" data-filter="all">Semua</button>
+      <button data-filter="active">Belum selesai</button>
+      <button data-filter="done">Selesai</button>
+    </div>
+
+    <ul class="list" id="taskList"></ul>
+  </div>
+</section>
+
+<!-- JADWAL -->
+<section class="section" id="jadwal">
+  <div class="card">
+    <h2>Jadwal Pelajaran</h2>
+    <p>Atur mata pelajaran berdasarkan hari.</p>
+
+    <div class="form" style="grid-template-columns:1fr 1.5fr 1fr auto">
+      <div>
+        <label>Hari</label>
+        <select id="day">
+          <option>Senin</option>
+          <option>Selasa</option>
+          <option>Rabu</option>
+          <option>Kamis</option>
+          <option>Jumat</option>
+          <option>Sabtu</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Mata pelajaran</label>
+        <input id="subject" placeholder="Contoh: Biologi">
+      </div>
+
+      <div>
+        <label>Jam</label>
+        <input id="subjectTime" placeholder="07.00–08.30">
+      </div>
+
+      <button class="btn" id="addSchedule">＋ Tambah</button>
+    </div>
+
+    <div id="scheduleList"></div>
+  </div>
+</section>
+
+<!-- TARGET NILAI -->
+<section class="section" id="nilai">
+  <div class="card">
+    <h2>Kalkulator Target Nilai SMA</h2>
+    <p>Hitung rata-rata nilai rapor dari Semester 1 sampai Semester 5.</p>
+
+    <label>Nilai rapor per semester</label>
+
+    <div class="semesters">
+      <div>
+        <label>Semester 1</label>
+        <input type="number" id="s1" min="0" max="100" placeholder="0–100">
+      </div>
+      <div>
+        <label>Semester 2</label>
+        <input type="number" id="s2" min="0" max="100" placeholder="0–100">
+      </div>
+      <div>
+        <label>Semester 3</label>
+        <input type="number" id="s3" min="0" max="100" placeholder="0–100">
+      </div>
+      <div>
+        <label>Semester 4</label>
+        <input type="number" id="s4" min="0" max="100" placeholder="0–100">
+      </div>
+      <div>
+        <label>Semester 5</label>
+        <input type="number" id="s5" min="0" max="100" placeholder="0–100">
+      </div>
+    </div>
+
+    <label>Target rata-rata 5 semester</label>
+    <input type="number" id="target" min="0" max="100" placeholder="Contoh: 90">
+
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px">
+      <button class="btn" id="calcGrade">Hitung nilai</button>
+      <button class="btn light" id="clearGrade">Reset</button>
+    </div>
+
+    <div class="result" id="gradeResult" style="display:none"></div>
+
+    <p class="note">
+      Isi Semester 1–4 terlebih dahulu. Jika Semester 5 kosong,
+      KITA akan menghitung nilai Semester 5 yang dibutuhkan untuk
+      mencapai target. Jika sudah diisi, KITA menampilkan rata-rata aktual.
+    </p>
+  </div>
+</section>
+
+<!-- KALKULATOR MINI -->
+<section class="section" id="kalkulator">
+  <div class="card" style="max-width:700px">
+    <h2>Kalkulator Mini</h2>
+    <p>Hitung operasi matematika sederhana.</p>
+
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div>
+        <label>Angka pertama</label>
+        <input type="number" id="num1" placeholder="Masukkan angka">
+      </div>
+
+      <div>
+        <label>Operasi</label>
+        <select id="operator">
+          <option value="+">Penjumlahan (+)</option>
+          <option value="-">Pengurangan (−)</option>
+          <option value="*">Perkalian (×)</option>
+          <option value="/">Pembagian (÷)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Angka kedua</label>
+        <input type="number" id="num2" placeholder="Masukkan angka">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:15px">
+      <button class="btn" id="miniCalc">Hitung</button>
+      <button class="btn light" id="clearCalc">Reset</button>
+    </div>
+
+    <div class="result" id="miniResult" style="display:none"></div>
+  </div>
+</section>
+
+<!-- FOCUS TIMER -->
+<section class="section" id="fokus">
+  <div class="card timer-card">
+    <div class="eyebrow">WAKTU PRODUKTIF</div>
+    <h2>Focus Timer</h2>
+    <p>Fokus satu hal dalam satu waktu.</p>
+
+    <div class="timer" id="timerDisplay">25:00</div>
+
+    <div class="track">
+      <div class="fill" id="timerFill"></div>
+    </div>
+
+    <div class="presets">
+      <button class="preset active" data-min="25">Fokus 25 menit</button>
+      <button class="preset" data-min="5">Istirahat 5 menit</button>
+      <button class="preset" data-min="15">Istirahat 15 menit</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="startTimer">▶ Mulai</button>
+      <button class="btn light" id="pauseTimer">Ⅱ Jeda</button>
+      <button class="btn light" id="resetTimer">↻ Ulangi</button>
+    </div>
+
+    <p id="timerHint">Mode fokus belajar · 25 menit</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* NAVIGASI */
+const pages = {
+  beranda: ["Selamat datang di KITA!", "Tempat sederhana untuk mengatur aktivitas belajarmu."],
+  tugas: ["Task Manager", "Catat dan kelola tugas sekolahmu."],
+  jadwal: ["Jadwal Pelajaran", "Susun jadwal pelajaran mingguanmu."],
+  nilai: ["Target Nilai", "Hitung rata-rata nilai lima semester."],
+  kalkulator: ["Kalkulator Mini", "Hitung operasi matematika sederhana."],
+  fokus: ["Focus Timer", "Atur waktu fokus dan istirahatmu."]
+};
+
+function showPage(id) {
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === id);
+  });
+
+  document.querySelectorAll(".section").forEach(s => {
+    s.classList.toggle("active", s.id === id);
+  });
+
+  $("pageTitle").textContent = pages[id][0];
+  $("pageDesc").textContent = pages[id][1];
+}
+
+document.querySelectorAll("nav button").forEach(b => {
+  b.onclick = () => showPage(b.dataset.page);
+});
+
+/* PENYIMPANAN */
+function load(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch(e) {
+    return [];
+  }
+}
+
+let tasks = load("kita_tasks");
+let schedules = load("kita_schedules");
+let filter = "all";
+
+function save(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function empty(el, msg) {
+  el.innerHTML = "";
+  let d = document.createElement("div");
+  d.className = "empty";
+  d.textContent = msg;
+  el.append(d);
+}
+
+/* TASK MANAGER */
+function renderTasks() {
+  let list = $("taskList");
+  list.innerHTML = "";
+
+  let shown = tasks.filter(t =>
+    filter === "all" ||
+    (filter === "done" ? t.done : !t.done)
+  );
+
+  if (!shown.length) {
+    empty(list, "Belum ada tugas di sini.");
+  }
+
+  shown.forEach(t => {
+    let i = tasks.indexOf(t);
+    let li = document.createElement("li");
+    let main = document.createElement("div");
+    main.className = "item-main";
+
+    if (t.done) li.classList.add("done");
+
+    let title = document.createElement("div");
+    title.className = "item-title";
+    title.textContent = t.name;
+
+    let meta = document.createElement("div");
+    meta.className = "item-meta";
+    meta.textContent = t.date ? "Tenggat: " + t.date : "Tanpa tenggat";
+
+    main.append(title, meta);
+
+    let actions = document.createElement("div");
+    actions.className = "item-actions";
+
+    let done = document.createElement("button");
+    done.className = "btn small light";
+    done.textContent = t.done ? "Batalkan" : "Selesai";
+
+    done.onclick = () => {
+      tasks[i].done = !tasks[i].done;
+      save("kita_tasks", tasks);
+      renderAll();
+    };
+
+    let del = document.createElement("button");
+    del.className = "btn small red";
+    del.textContent = "Hapus";
+
+    del.onclick = () => {
+      tasks.splice(i, 1);
+      save("kita_tasks", tasks);
+      renderAll();
+    };
+
+    actions.append(done, del);
+    li.append(main, actions);
+    list.append(li);
+  });
+
+  let home = $("homeTaskList");
+  home.innerHTML = "";
+
+  let recent = tasks.filter(t => !t.done).slice(0, 4);
+
+  if (!recent.length) {
+    empty(home, "Belum ada tugas yang perlu dikerjakan.");
+  }
+
+  recent.forEach(t => {
+    let li = document.createElement("li");
+    let d = document.createElement("div");
+    d.className = "item-main";
+
+    let a = document.createElement("div");
+    a.className = "item-title";
+    a.textContent = t.name;
+
+    let b = document.createElement("div");
+    b.className = "item-meta";
+    b.textContent = t.date ? "Tenggat: " + t.date : "Tanpa tenggat";
+
+    d.append(a, b);
+    li.append(d);
+    home.append(li);
+  });
+
+  $("taskCount").textContent = tasks.length;
+  $("doneCount").textContent = tasks.filter(t => t.done).length;
+}
+
+$("addTask").onclick = () => {
+  let name = $("taskInput").value.trim();
+
+  if (!name) {
+    alert("Masukkan nama tugas.");
+    return;
+  }
+
+  tasks.unshift({
+    name,
+    date: $("taskDate").value,
+    done: false
+  });
+
+  save("kita_tasks", tasks);
+  $("taskInput").value = "";
+  $("taskDate").value = "";
+  renderAll();
+};
+
+$("taskInput").onkeydown = e => {
+  if (e.key === "Enter") $("addTask").click();
+};
+
+document.querySelectorAll("[data-filter]").forEach(b => {
+  b.onclick = () => {
+    filter = b.dataset.filter;
+
+    document.querySelectorAll("[data-filter]").forEach(x => {
+      x.classList.toggle("active", x === b);
+    });
+
+    renderTasks();
+  };
+});
+
+/* JADWAL PELAJARAN */
+const days = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+function renderSchedules() {
+  let root = $("scheduleList");
+  root.innerHTML = "";
+
+  days.forEach(day => {
+    let entries = schedules.filter(s => s.day === day);
+    if (!entries.length) return;
+
+    let group = document.createElement("div");
+    let head = document.createElement("div");
+
+    head.className = "day-title";
+    head.textContent = day.toUpperCase();
+    group.append(head);
+
+    entries.forEach(s => {
+      let i = schedules.indexOf(s);
+      let li = document.createElement("li");
+      let main = document.createElement("div");
+      main.className = "item-main";
+
+      let a = document.createElement("div");
+      a.className = "item-title";
+      a.textContent = s.subject;
+
+      let b = document.createElement("div");
+      b.className = "item-meta";
+      b.textContent = s.time || "Jam belum diisi";
+
+      main.append(a, b);
+
+      let del = document.createElement("button");
+      del.className = "btn small red";
+      del.textContent = "Hapus";
+
+      del.onclick = () => {
+        schedules.splice(i, 1);
+        save("kita_schedules", schedules);
+        renderAll();
+      };
+
+      li.append(main, del);
+      group.append(li);
+    });
+
+    root.append(group);
+  });
+
+  if (!schedules.length) {
+    empty(root, "Belum ada jadwal pelajaran.");
+  }
+
+  $("scheduleCount").textContent = schedules.length;
+}
+
+$("addSchedule").onclick = () => {
+  let subject = $("subject").value.trim();
+
+  if (!subject) {
+    alert("Masukkan mata pelajaran.");
+    return;
+  }
+
+  schedules.push({
+    day: $("day").value,
+    subject,
+    time: $("subjectTime").value.trim()
+  });
+
+  save("kita_schedules", schedules);
+  $("subject").value = "";
+  $("subjectTime").value = "";
+  renderAll();
+};
+
+function renderAll() {
+  renderTasks();
+  renderSchedules();
+}
+
+renderAll();
+
+/* KALKULATOR TARGET NILAI 5 SEMESTER */
+$("calcGrade").onclick = () => {
+  let values = [1,2,3,4,5].map(n => $("s" + n).value.trim());
+  let targetText = $("target").value.trim();
+  let out = $("gradeResult");
+
+  out.style.display = "block";
+
+  if (!targetText) {
+    out.textContent = "Masukkan target rata-rata terlebih dahulu.";
+    return;
+  }
+
+  let target = Number(targetText);
+
+  if (!Number.isFinite(target) || target < 0 || target > 100) {
+    out.textContent = "Target harus berada di antara 0 sampai 100.";
+    return;
+  }
+
+  for (let i = 0; i < 5; i++) {
+    if (values[i] !== "" &&
+        (!Number.isFinite(Number(values[i])) ||
+        Number(values[i]) < 0 ||
+        Number(values[i]) > 100)) {
+      out.textContent = "Nilai semester harus berada di antara 0 sampai 100.";
+      return;
+    }
+  }
+
+  let entered = values.map(v => v === "" ? null : Number(v));
+
+  if (entered.slice(0,4).some(v => v === null)) {
+    out.textContent = "Isi nilai Semester 1 sampai 4 terlebih dahulu.";
+    return;
+  }
+
+  let sum = entered.slice(0,4).reduce((a,b) => a+b, 0);
+
+  if (entered[4] === null) {
+    let needed = target * 5 - sum;
+
+    if (needed > 100) {
+      out.innerHTML =
+        "Nilai Semester 5 yang dibutuhkan: <b>" +
+        needed.toFixed(2) +
+        "</b>. Target tidak dapat dicapai dengan nilai maksimal 100.";
+    } else if (needed <= 0) {
+      out.innerHTML =
+        "Nilai Semester 5 minimal yang dibutuhkan adalah <b>0</b>. Target sudah bisa tercapai.";
+    } else {
+      out.innerHTML =
+        "Nilai Semester 5 yang perlu kamu capai: <b>" +
+        needed.toFixed(2) +
+        "</b><br>Target rata-rata akhir: " +
+        target.toFixed(2);
+    }
+  } else {
+    let average = (sum + entered[4]) / 5;
+
+    out.innerHTML =
+      "Total nilai lima semester: <b>" +
+      (sum + entered[4]).toFixed(2) +
+      "</b><br>Rata-rata lima semester: <b>" +
+      average.toFixed(2) +
+      "</b><br>Target: <b>" +
+      target.toFixed(2) +
+      "</b><br>" +
+      (average >= target
+        ? "Selamat! Target rata-rata tercapai."
+        : "Masih kurang " + (target-average).toFixed(2) + " poin dari target.");
+  }
+};
+
+$("clearGrade").onclick = () => {
+  [1,2,3,4,5].forEach(n => $("s"+n).value = "");
+  $("target").value = "";
+  $("gradeResult").style.display = "none";
+};
+
+/* KALKULATOR MINI */
+$("miniCalc").onclick = () => {
+  let a = $("num1").value;
+  let b = $("num2").value;
+  let op = $("operator").value;
+  let out = $("miniResult");
+
+  out.style.display = "block";
+
+  if (a === "" || b === "") {
+    out.textContent = "Masukkan kedua angka terlebih dahulu.";
+    return;
+  }
+
+  a = Number(a);
+  b = Number(b);
+
+  if (op === "/" && b === 0) {
+    out.textContent = "Tidak bisa membagi dengan nol.";
+    return;
+  }
+
+  let r = op === "+" ? a+b :
+          op === "-" ? a-b :
+          op === "*" ? a*b : a/b;
+
+  out.textContent = "Hasil: " + Number(r.toFixed(8));
+};
+
+$("clearCalc").onclick = () => {
+  $("num1").value = "";
+  $("num2").value = "";
+  $("miniResult").style.display = "none";
+};
+
+/* FOCUS TIMER */
+let duration = 1500;
+let remaining = 1500;
+let interval = null;
+
+function updateTimer() {
+  let m = String(Math.floor(remaining/60)).padStart(2, "0");
+  let s = String(remaining%60).padStart(2, "0");
+
+  $("timerDisplay").textContent = m + ":" + s;
+  $("timerFill").style.width =
+    ((duration-remaining)/duration*100) + "%";
+}
+
+function stopTimer() {
+  clearInterval(interval);
+  interval = null;
+}
+
+$("startTimer").onclick = () => {
+  if (interval) return;
+  if (remaining <= 0) remaining = duration;
+
+  interval = setInterval(() => {
+    remaining--;
+    updateTimer();
+
+    if (remaining <= 0) {
+      stopTimer();
+      $("timerHint").textContent =
+        "Sesi selesai! Bagus, kamu sudah menyelesaikannya.";
+      alert("Waktu selesai!");
+    }
+  }, 1000);
+};
+
+$("pauseTimer").onclick = stopTimer;
+
+$("resetTimer").onclick = () => {
+  stopTimer();
+  remaining = duration;
+  updateTimer();
+};
+
+document.querySelectorAll("[data-min]").forEach(b => {
+  b.onclick = () => {
+    stopTimer();
+
+    document.querySelectorAll("[data-min]").forEach(x => {
+      x.classList.toggle("active", x === b);
+    });
+
+    duration = Number(b.dataset.min) * 60;
+    remaining = duration;
+
+    $("timerHint").textContent =
+      "Timer diatur untuk " + b.dataset.min + " menit.";
+
+    updateTimer();
+  };
+});
+
+updateTimer();
+</script>
+
+</body>
+</html>
